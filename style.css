@@ -1,0 +1,171 @@
+:root {
+    --bg: #000;
+    --text: #fff;
+    --muted: #b3b3b3;
+    --accent: #1f4bff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Loader */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.loader-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* Header */
+.header {
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.header nav a {
+    position: relative;
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 30px;
+    padding-bottom: 6px;
+}
+
+.header nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--accent);
+    transition: width .35s ease;
+}
+
+.header nav a:hover::after {
+    width: 100%;
+}
+
+.user-icon i {
+    font-size: 1.3rem;
+    color: var(--accent);
+    cursor: pointer;
+}
+
+/* Sections */
+.section {
+    padding: 80px;
+}
+
+h3 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+/* Cards / Stats */
+.cards {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.card {
+    background: #0f0f0f;
+    padding: 30px;
+    border-radius: 14px;
+    flex: 1;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.card i {
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+.stat-number {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Charts */
+.charts {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.chart-card {
+    flex: 1;
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+/* Table */
+.activity-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text);
+}
+.activity-table th, .activity-table td {
+    padding: 12px 20px;
+    border-bottom: 1px solid #222;
+}
+.activity-table tbody tr:hover {
+    background: rgba(31,75,255,.1);
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+/* Footer */
+footer {
+    padding: 40px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header nav {
+        display: none;
+    }
+    .cards, .charts {
+        flex-direction: column;
+    }
+    .section {
+        padding: 60px 20px;
+    }
+}
