@@ -1,65 +1,103 @@
 gsap.registerPlugin(ScrollTrigger);
 
-// Loader
-window.addEventListener("load", () => {
-    gsap.to(".loader-circle", { scale: 1.5, opacity: 0, duration: 0.6, ease: "power2.out" });
-    gsap.to(".loader", { opacity: 0, delay: 0.4, duration: 0.6, onComplete: () => document.querySelector(".loader").remove() });
+// ================= LOADER =================
+const loaderTl = gsap.timeline();
+
+loaderTl
+.to(".loader-circle", {
+    scale: 8,
+    duration: 0.8,
+    ease: "power4.inOut"
+})
+.to(".loader", {
+    opacity: 0,
+    duration: 0.5
+}, "-=0.3")
+.to(".loader", {
+    display: "none"
 });
 
-// Scroll reveal
-gsap.utils.toArray(".reveal").forEach(section => {
-    gsap.from(section, {
-        scrollTrigger: {
-            trigger: section,
-            start: "top 85%",
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out"
-    });
+// ================= REVEAL =================
+gsap.utils.toArray(".reveal").forEach(el => {
+    gsap.fromTo(el,
+        { opacity: 0, y: 60, filter: "blur(10px)" },
+        {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 1,
+            ease: "power4.out",
+            scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                toggleActions: "play none none reverse"
+            }
+        }
+    );
 });
 
 gsap.utils.toArray(".reveal-stagger").forEach(container => {
     gsap.from(container.children, {
+        opacity: 0,
+        y: 40,
+        stagger: 0.15,
+        duration: 0.8,
         scrollTrigger: {
             trigger: container,
-            start: "top 85%",
-        },
-        y: 30,
-        opacity: 0,
-        stagger: 0.15
+            start: "top 85%"
+        }
     });
 });
 
-// Cards hover microinteractions
+// ================= CARDS INTERAÇÃO =================
 document.querySelectorAll(".card").forEach(card => {
-    card.addEventListener("mouseenter", () => {
-        gsap.to(card, { y: -10, boxShadow: "0 20px 40px rgba(31,75,255,.25)", duration: 0.3 });
+
+    card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        gsap.to(card, {
+            rotateY: (x / rect.width - 0.5) * 8,
+            rotateX: -(y / rect.height - 0.5) * 8,
+            transformPerspective: 800,
+            duration: 0.3
+        });
     });
+
     card.addEventListener("mouseleave", () => {
-        gsap.to(card, { y: 0, boxShadow: "none", duration: 0.3 });
+        gsap.to(card, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.4
+        });
     });
 });
 
-// Logo glow
-gsap.to(".logo", {
-    filter: "drop-shadow(0 0 14px rgba(31,75,255,.6))",
-    duration: 2.2,
-    repeat: -1,
-    yoyo: true,
-    ease: "sine.inOut"
+// ================= LOGO =================
+document.querySelector(".logo").addEventListener("mouseenter", () => {
+    gsap.to(".logo", { scale: 1.08, duration: 0.25 });
 });
-document.querySelector(".logo").addEventListener("mouseenter", () => gsap.to(".logo", { scale: 1.05, duration: 0.25 }));
-document.querySelector(".logo").addEventListener("mouseleave", () => gsap.to(".logo", { scale: 1, duration: 0.25 }));
 
-// Contador animado nos cards
+document.querySelector(".logo").addEventListener("mouseleave", () => {
+    gsap.to(".logo", { scale: 1, duration: 0.25 });
+});
+
+// ================= CONTADOR =================
 document.querySelectorAll(".stat-number").forEach(el => {
     let target = +el.dataset.target;
-    gsap.fromTo(el, { innerText: 0 }, {
-        innerText: target,
-        duration: 2,
-        snap: { innerText: 1 },
-        scrollTrigger: { trigger: el, start: "top 90%" }
-    });
+
+    gsap.fromTo(el,
+        { innerText: 0 },
+        {
+            innerText: target,
+            duration: 2,
+            snap: { innerText: 1 },
+            ease: "power1.out",
+            scrollTrigger: {
+                trigger: el,
+                start: "top 90%"
+            }
+        }
+    );
 });
