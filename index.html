@@ -2,14 +2,11 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard Interativo | Projeto Front-end</title>
+    <title>Dashboard | Lucas Neves</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Fonte -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <!-- Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -21,68 +18,101 @@
 </div>
 
 <header class="header">
-    <h2 class="logo">LOGO</h2>
+    <div class="logo">LN</div>
+
     <nav>
-        <a href="#dashboard">Dashboard</a>
+        <a href="#dashboard">Resumo</a>
         <a href="#relatorios">Relatórios</a>
-        <a href="#config">Configurações</a>
+        <a href="#tabela">Atividades</a>
     </nav>
-    <div class="user-icon"><i class="fa-solid fa-user"></i></div>
+
+    <div class="user">
+        <span class="user-avatar">LN</span>
+    </div>
 </header>
 
+<!-- DASHBOARD -->
 <section class="section" id="dashboard">
-    <h3>Resumo</h3>
+    <div class="section-header">
+        <h3>Resumo</h3>
+        <p>Visão geral dos dados principais</p>
+    </div>
+
     <div class="cards reveal-stagger">
         <div class="card stat-card">
-            <i class="fa-solid fa-users"></i>
             <h4>Usuários</h4>
             <p class="stat-number" data-target="1245">0</p>
         </div>
+
         <div class="card stat-card">
-            <i class="fa-solid fa-dollar-sign"></i>
             <h4>Vendas</h4>
             <p class="stat-number" data-target="7530">0</p>
         </div>
+
         <div class="card stat-card">
-            <i class="fa-solid fa-chart-line"></i>
             <h4>Atividade</h4>
             <p class="stat-number" data-target="92">0</p>
         </div>
     </div>
 </section>
 
+<!-- RELATÓRIOS -->
 <section class="section" id="relatorios">
-    <h3>Gráficos</h3>
+    <div class="section-header">
+        <h3>Relatórios</h3>
+        <p>Visualização de dados</p>
+    </div>
+
     <div class="charts reveal-stagger">
         <div class="chart-card">Gráfico 1</div>
         <div class="chart-card">Gráfico 2</div>
     </div>
 </section>
 
+<!-- TABELA -->
 <section class="section" id="tabela">
-    <h3>Últimas atividades</h3>
-    <table class="activity-table reveal">
-        <thead>
-        <tr>
-            <th>Usuário</th>
-            <th>Ação</th>
-            <th>Data</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr><td>Lucas</td><td>Login</td><td>08/01/2026</td></tr>
-        <tr><td>Ana</td><td>Cadastro</td><td>07/01/2026</td></tr>
-        <tr><td>Pedro</td><td>Compra</td><td>07/01/2026</td></tr>
-        </tbody>
-    </table>
+    <div class="section-header">
+        <h3>Últimas atividades</h3>
+        <p>Eventos recentes do sistema</p>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="activity-table reveal">
+            <thead>
+                <tr>
+                    <th>Usuário</th>
+                    <th>Ação</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="user-badge">LN</span> Lucas</td>
+                    <td>Login</td>
+                    <td>08/01/2026</td>
+                </tr>
+                <tr>
+                    <td><span class="user-badge">AN</span> Ana</td>
+                    <td>Cadastro</td>
+                    <td>07/01/2026</td>
+                </tr>
+                <tr>
+                    <td><span class="user-badge">PD</span> Pedro</td>
+                    <td>Compra</td>
+                    <td>07/01/2026</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </section>
 
 <footer>
-    <p>Projeto Dashboard — Desenvolvido por Lucas</p>
+    <p>© 2026 — Dashboard por Lucas Neves</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
+
 </body>
 </html>
